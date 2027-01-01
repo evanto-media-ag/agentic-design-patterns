@@ -25,6 +25,7 @@ Die Beispiele sprechen mit jedem OpenAI-kompatiblen Endpunkt, der strukturierte 
 |---|---|
 | `MODELL_NAME` | Name des Modells, schaltet die Simulation ab |
 | `MODELL_SCHLUESSEL` | API-Schlüssel |
+| `MODELL_PRUEFER` | anderes Modell desselben Anbieters für die Prüfung, ohne Angabe gilt `MODELL_NAME` |
 | `MODELL_ENDPUNKT` | Adresse des Dienstes, ohne Angabe gilt OpenAI |
 
 Die Aufrufe kosten dann Geld, und das Ergebnis kann bei jedem Lauf anders ausfallen.
