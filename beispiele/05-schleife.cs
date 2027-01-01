@@ -234,7 +234,7 @@ sealed class PublishExecutor() : Executor<Draft, String>("Fertig")
 sealed class HumanExecutor() : Executor<Draft, String>("Mensch")
 {
 	public override ValueTask<String> HandleAsync(Draft draft, IWorkflowContext context, CancellationToken ct = default) =>
-		ValueTask.FromResult($"=> AN DEN MENSCHEN ({draft.Reason}), mit letztem Entwurf und {draft.Findings.Length} offenen Befunden");
+		ValueTask.FromResult($"=> AN DEN MENSCHEN ({draft.Reason}), offene Befunde: {draft.Findings.Length}");
 }
 
 // ---- Simuliertes Modell -----------------------------------------------------------------------
