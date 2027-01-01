@@ -28,6 +28,8 @@ Die Beispiele sprechen mit jedem OpenAI-kompatiblen Endpunkt, der strukturierte 
 | `MODELL_PRUEFER` | anderes Modell desselben Anbieters für die Prüfung, ohne Angabe gilt `MODELL_NAME` |
 | `MODELL_ENDPUNKT` | Adresse des Dienstes, ohne Angabe gilt OpenAI |
 
+Modelle, die ihre Denkschritte als eigenen Inhaltsteil vom Typ `thinking` zurückgeben, funktionieren nicht: Das OpenAI-Paket für .NET kann die Antwort nicht lesen, und der Lauf bricht ab. So geschehen mit `mistral-large-latest` am 1. Januar 2027. Getestet sind `gpt-6-luna` und `mistral-small-latest`.
+
 Die Aufrufe kosten dann Geld, und das Ergebnis kann bei jedem Lauf anders ausfallen.
 
 ## Hinweis

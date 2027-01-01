@@ -270,7 +270,7 @@ sealed class SimulatedChatClient(String scenario) : IChatClient
 	private static readonly Dictionary<String, String[]> sDrafts = new()
 	{
 		["erfolg"]     = [THREE, PROMISE, OK],
-		["stillstand"] = [PROMISE, PROMISE, PROMISE],
+		["stillstand"] = [THREE, PROMISE, PROMISE],
 		["rueckfall"]  = [NO_DATE, PROMISE, NO_DATE],
 		["limit"]      = [NO_DATE, NO_DATE, PROMISE, PROMISE, RUDE]
 	};
