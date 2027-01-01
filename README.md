@@ -20,7 +20,7 @@ Ohne weitere Angaben antwortet ein simuliertes Modell. Das kostet nichts und lie
 
 ## Echtes Modell
 
-Die Beispiele sprechen mit jedem OpenAI-kompatiblen Endpunkt, der strukturierte Ausgaben (JSON-Schema) unterstützt.
+Die Beispiele sprechen mit jedem OpenAI-kompatiblen Endpunkt, der strukturierte Ausgaben (JSON-Schema) unterstützt. `01-workflow-oder-agent.cs` braucht außerdem Werkzeugaufrufe und nutzt bei OpenAI die Responses-Schnittstelle, die im .NET-Paket noch als experimentell markiert ist.
 
 | Variable | Bedeutung |
 |---|---|

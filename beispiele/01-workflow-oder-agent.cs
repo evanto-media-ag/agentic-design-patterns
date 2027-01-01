@@ -3,6 +3,7 @@
 #:package Microsoft.Agents.AI.Workflows@1.29.0
 #:package Microsoft.Extensions.AI.OpenAI@11.1.0
 #:property PublishAot=false
+#:property NoWarn=$(NoWarn);OPENAI001
 
 // Workflow oder Agent? Dieselben Kundenanfragen, zwei Bauweisen
 //
@@ -58,11 +59,13 @@ IChatClient CreateClient()
 
 	var key      = Environment.GetEnvironmentVariable("MODELL_SCHLUESSEL") ?? throw new InvalidOperationException("MODELL_SCHLUESSEL fehlt.");
 	var endpoint = Environment.GetEnvironmentVariable("MODELL_ENDPUNKT");
-	var options  = new OpenAIClientOptions();
-	if (!String.IsNullOrEmpty(endpoint))
-	{
-		options.Endpoint = new Uri(endpoint);
+	if (String.IsNullOrEmpty(endpoint))
+	{	// OpenAI direkt: neuere Modelle erlauben Werkzeuge nur über die Responses-Schnittstelle ohne Einschränkung
+		return new OpenAIClient(new ApiKeyCredential(key)).GetResponsesClient().AsIChatClient(modelName);
 	}
+
+	// andere Anbieter: Chat Completions ist der gemeinsame Nenner
+	var options = new OpenAIClientOptions { Endpoint = new Uri(endpoint) };
 
 	return new OpenAIClient(new ApiKeyCredential(key), options).GetChatClient(modelName).AsIChatClient();
 }
@@ -107,6 +110,7 @@ static async Task<String> AnswerWithAgentAsync(IChatClient client, String reques
 	var agent = new ChatClientAgent(client, name: "Kundenservice", instructions: $"""
 		Du bearbeitest Anfragen im Kundenservice eines Onlinehändlers. Heute ist der {Shop.TODAY:dd.MM.yyyy}.
 		Ermittle die nötigen Fakten mit den Werkzeugen, bevor du antwortest. Nenne nur Fakten aus Anfrage und Werkzeugen.
+		Das Shopsystem weiß nur, was bestellt wurde, nicht, was im Paket lag. Glaube hier dem Kunden und gehe auf sein Anliegen ein.
 		Du darfst nichts zusagen und nichts auslösen. Schlage dem Kunden eine Lösung vor, die ein Mitarbeiter freigibt.
 		Antworte in höchstens drei Sätzen und sprich den Kunden mit Sie an.
 		""",
@@ -150,8 +154,8 @@ sealed class CheckExecutor() : Executor<Case, Case>("Frist prüfen")
 sealed class AnswerExecutor(IChatClient client) : Executor<Case, String>("Antwort schreiben")
 {
 	private readonly AIAgent mAgent = new ChatClientAgent(client, name: "Schreiber", instructions: """
-		Du schreibst Antworten im Kundenservice, höchstens drei Sätze, mit Sie. Nenne nur die angegebenen Fakten.
-		Versprich keine Erstattung, das Serviceteam prüft erst die Ware.
+		Du schreibst Antworten im Kundenservice, höchstens drei Sätze, mit Sie. Nenne nur die angegebenen Fakten,
+		immer mit dem Ende der Rückgabefrist. Erfinde keine Adressen, Portale oder Bedingungen. Versprich keine Erstattung, das Serviceteam prüft erst die Ware.
 		""");
 
 	public override async ValueTask<String> HandleAsync(Case item, IWorkflowContext context, CancellationToken ct = default)
@@ -191,13 +195,13 @@ static class Shop
 
 	public static Boolean Knows(String orderNo) => sOrders.ContainsKey(orderNo);
 
-	[Description("Liefert Artikel und Lieferdatum einer Bestellung.")]
+	[Description("Liefert den bestellten Artikel und das Zustelldatum einer Bestellung.")]
 	public static String GetOrder([Description("Bestellnummer")] String orderNo)
 	{
 		Path.Add("Bestellung laden");
 
 		return sOrders.TryGetValue(orderNo, out var order)
-			? $"Bestellung {orderNo}: {order.Item}, geliefert am {order.Delivered:dd.MM.yyyy}."
+			? $"Bestellung {orderNo}: bestellt war {order.Item}, Paket zugestellt am {order.Delivered:dd.MM.yyyy}."
 			: $"Bestellung {orderNo} ist unbekannt.";
 	}
 
