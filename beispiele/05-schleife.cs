@@ -134,6 +134,7 @@ sealed record Draft(String Task)
 // ---- Abbruchregeln ----------------------------------------------------------------------------
 
 /// <summary> Entscheidet nach jeder Prüfung, wie es weitergeht. Reiner Code, kein Modellaufruf. </summary>
+/// <remarks> Die Idee, Stillstand und Rückfall zu erkennen, stammt aus GEEF von Stefan S. Bechtel: https://github.com/chr0mcom/geef </remarks>
 sealed record StopPolicy(Int32 MaxRounds, Int32 StagnationRounds)
 {
 	public (Verdict Verdict, String Reason) Decide(String[] rules, String[][] history)

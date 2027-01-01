@@ -36,6 +36,10 @@ Die Aufrufe kosten dann Geld, und das Ergebnis kann bei jedem Lauf anders ausfal
 
 Die Beispiele zeigen jeweils ein Pattern und sind kein Produktionscode. Personen, Firmen und Bestellungen sind erfunden.
 
+## Quellen
+
+Die Abbruchregeln für Stillstand und Rückfall in `05-schleife.cs` folgen der Idee aus [GEEF](https://github.com/chr0mcom/geef) von Stefan S. Bechtel. Der Code ist eigenständig geschrieben.
+
 ## Lizenz
 
 Der Code steht unter der [MIT-Lizenz](LICENSE).
