@@ -15,6 +15,7 @@ Ohne weitere Angaben antwortet ein simuliertes Modell. Das kostet nichts und lie
 
 | Beispiel | Pattern | Was Sie sehen |
 |---|---|---|
+| [`01-workflow-oder-agent.cs`](beispiele/01-workflow-oder-agent.cs) | Workflow oder Agent | Dieselben Anfragen in beiden Bauweisen, mit Weg und Zahl der Modellaufrufe |
 | [`05-schleife.cs`](beispiele/05-schleife.cs) | Evaluator-Optimizer | Erfolg, Stillstand, Rückfall und Rundenlimit |
 
 ## Echtes Modell
