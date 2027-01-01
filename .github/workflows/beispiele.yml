@@ -1,0 +1,24 @@
+name: Beispiele
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  starten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Alle Beispiele mit simuliertem Modell starten
+        run: |
+          for datei in beispiele/*.cs; do
+            echo "== $datei"
+            dotnet run "$datei"
+          done

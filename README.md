@@ -1,3 +1,34 @@
 # Agentic Design Patterns mit dem Microsoft Agent Framework
 
 Kleine, lauffähige .NET-Beispiele zur Blogserie von [evanto](https://www.evanto.de). Jedes Beispiel ist eine einzelne Datei.
+
+## Starten
+
+Voraussetzung ist das [.NET-10-SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+```bash
+cd beispiele
+dotnet run 05-schleife.cs
+```
+
+Ohne weitere Angaben antwortet ein simuliertes Modell. Das kostet nichts und liefert immer dieselbe Ausgabe. Die erste Zeile der Ausgabe nennt, welches Modell geantwortet hat.
+
+| Beispiel | Pattern | Was Sie sehen |
+|---|---|---|
+| [`05-schleife.cs`](beispiele/05-schleife.cs) | Evaluator-Optimizer | Erfolg, Stillstand, Rückfall und Rundenlimit |
+
+## Echtes Modell
+
+Die Beispiele sprechen mit jedem OpenAI-kompatiblen Endpunkt, der strukturierte Ausgaben (JSON-Schema) unterstützt.
+
+| Variable | Bedeutung |
+|---|---|
+| `MODELL_NAME` | Name des Modells, schaltet die Simulation ab |
+| `MODELL_SCHLUESSEL` | API-Schlüssel |
+| `MODELL_ENDPUNKT` | Adresse des Dienstes, ohne Angabe gilt OpenAI |
+
+Die Aufrufe kosten dann Geld, und das Ergebnis kann bei jedem Lauf anders ausfallen.
+
+## Hinweis
+
+Die Beispiele zeigen jeweils ein Pattern und sind kein Produktionscode. Personen, Firmen und Bestellungen sind erfunden.
