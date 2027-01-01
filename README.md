@@ -32,3 +32,7 @@ Die Aufrufe kosten dann Geld, und das Ergebnis kann bei jedem Lauf anders ausfal
 ## Hinweis
 
 Die Beispiele zeigen jeweils ein Pattern und sind kein Produktionscode. Personen, Firmen und Bestellungen sind erfunden.
+
+## Lizenz
+
+Der Code steht unter der [MIT-Lizenz](LICENSE).
